@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TextSummarizer</title>
+    <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+    <header class="app-header">
+        <div class="container header-content">
+            <div>
+                <h1>TextSummarizer</h1>
+                <p>Ringkas teks panjang Anda secara cepat dengan algoritma ekstraktif sederhana berbasis frekuensi kata.</p>
+            </div>
+        </div>
+    </header>
+
+    <main class="container main-layout">
+        <section class="card input-section" aria-label="Input teks untuk diringkas">
+            <div class="section-header">
+                <h2>Masukkan Teks</h2>
+                <button id="resetBtn" class="btn btn-ghost" type="button">Reset</button>
+            </div>
+            <label for="inputText" class="visually-hidden">Teks asli</label>
+            <textarea id="inputText" rows="12" placeholder="Tempel atau ketik teks panjang di sini...&#10;&#10;Contoh teks:&#10;Kecerdasan buatan (AI) adalah bidang ilmu komputer yang berfokus pada pembuatan sistem yang mampu melakukan tugas-tugas yang biasanya memerlukan kecerdasan manusia. Contohnya termasuk pengenalan suara, penglihatan komputer, pemrosesan bahasa alami, dan pengambilan keputusan. Dalam beberapa tahun terakhir, AI berkembang sangat pesat berkat peningkatan daya komputasi dan ketersediaan data dalam jumlah besar.&#10;&#10;Penerapan AI kini dapat ditemukan di banyak aspek kehidupan sehari-hari, mulai dari rekomendasi film di platform streaming hingga navigasi dalam aplikasi peta. Di dunia bisnis, AI membantu perusahaan menganalisis data dalam skala besar untuk menemukan pola dan wawasan yang sulit dideteksi manusia. Meskipun demikian, penggunaan AI juga memunculkan tantangan baru, seperti isu privasi data dan etika dalam pengambilan keputusan otomatis.&#10;&#10;Oleh karena itu, penting bagi masyarakat untuk memahami cara kerja dasar AI dan dampaknya terhadap kehidupan. Dengan pemahaman yang baik, kita dapat memanfaatkan teknologi ini secara bijak dan bertanggung jawab, sekaligus meminimalkan risiko yang mungkin ditimbulkannya."></textarea>
+
+            <div class="controls">
+                <div class="control-group">
+                    <label for="summaryLength">Panjang Ringkasan</label>
+                    <select id="summaryLength">
+                        <option value="0.2">20% dari teks asli</option>
+                        <option value="0.4">40% dari teks asli</option>
+                        <option value="0.6" selected>60% dari teks asli</option>
+                    </select>
+                </div>
+                <div class="control-group">
+                    <label for="languageSelect">Bahasa</label>
+                    <select id="languageSelect">
+                        <option value="auto" selected>Deteksi otomatis</option>
+                        <option value="id">Indonesia</option>
+                        <option value="en">Inggris</option>
+                    </select>
+                </div>
+                <div class="control-group stats">
+                    <span>Asli: <span id="originalWordCount">0</span> kata</span>
+                    <span>Ringkasan: <span id="summaryWordCount">0</span> kata</span>
+                </div>
+                <div class="control-group action-buttons">
+                    <button id="summarizeBtn" class="btn btn-primary" type="button">Summarize</button>
+                </div>
+            </div>
+
+            <div id="message" class="message" role="status" aria-live="polite"></div>
+        </section>
+
+        <section class="card output-section" aria-label="Hasil ringkasan teks">
+            <div class="section-header">
+                <h2>Ringkasan</h2>
+                <div class="output-actions">
+                    <button id="copyBtn" class="btn btn-ghost" type="button">Copy</button>
+                    <button id="downloadBtn" class="btn btn-outline" type="button">Download .txt</button>
+                </div>
+            </div>
+            <div class="summary-wrapper">
+                <div id="loadingIndicator" class="loading" aria-hidden="true">
+                    <span class="spinner"></span>
+                    <span>Memproses ringkasan...</span>
+                </div>
+                <p id="summaryOutput" class="summary-output" aria-live="polite"></p>
+            </div>
+        </section>
+    </main>
+
+    <footer class="app-footer">
+        <div class="container">
+            <small>TextSummarizer &mdash; Demo ringkasan teks ekstraktif sederhana.</small>
+        </div>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>
